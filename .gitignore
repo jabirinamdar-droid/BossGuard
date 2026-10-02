@@ -1,0 +1,30 @@
+# Virtual Environment — DO NOT upload (too large, auto-generated)
+.venv/
+venv/
+env/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Streamlit cache
+.streamlit/secrets.toml
+
+# Uploaded files (runtime generated)
+uploads/
+quarantine/
+reports/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# VS Code settings
+.vscode/
+
+# Temp files
+*.tmp
+*.log
