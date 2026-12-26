@@ -10,6 +10,24 @@
 
 ---
 
+## Problem Statement
+Threat actors increasingly target professionals on messaging platforms (such as the **2026 I4C WhatsApp "Boss Scam" advisory**) using social engineering and disguised executable/archive payloads (`EXE`, `DLL`, double extensions, weaponized archives). Opening or testing suspicious attachments directly on a host risks immediate execution or DLL sideloading compromise.
+
+## Solution
+**BossGuard** provides a **zero-execution pre-execution static threat triage console** built with Python and Streamlit:
+- Inspects files strictly in memory using `io.BytesIO` (never executes payloads, never calls `os.system`/`subprocess`, never loads DLLs).
+- Computes SHA-256 cryptographic hashes, detects disguised EXE/DLL structures, evaluates heuristic risk on a `0–100` scale (`LOW`, `MEDIUM`, `HIGH`), isolates threats in a quarantine vault, and generates forensic audit reports (`.docx` / `.pptx`) with Plotly visual gauges.
+
+## MITRE ATT&CK Coverage
+| Technique ID | Tactic / Technique | How BossGuard Detects / Mitigates It |
+| :--- | :--- | :--- |
+| **T1566 / T1566.002** | Initial Access: Phishing / Spearphishing Link & Attachment | Designed around WhatsApp/messaging executive impersonation lures delivering malicious files. |
+| **T1204.002** | Execution: User Execution (Malicious File) | Pre-execution static in-memory triage flags suspicious executables before a user opens them. |
+| **T1036** | Defense Evasion: Masquerading | Flags misleading filenames, double extensions, and PE/executable headers disguised as routine documents. |
+| **T1574.002** | Persistence / Privilege Escalation: DLL Side-Loading | Specifically detects `.dll` and archive payloads matching weaponized archive campaigns. |
+
+---
+
 ## 📸 Screenshots
 
 ### Dashboard — SOC Console
